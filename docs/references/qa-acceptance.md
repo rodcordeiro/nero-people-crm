@@ -18,7 +18,7 @@ Falsas costuras: `SKILL.md` sozinho; “atualizei fulano” no chat; `nero_searc
 | D promote | ficha fica no vault; sem Person no KR; sem register sem aceite |
 | E report + Core | relatório bate com o diff; Core/`skills/nero/` intactos via filesystem |
 
-Given/When/Then detalhados: briefing Nyx da sessão 2026-08-26 (não duplicar aqui). Frontier que ainda impede binário: Q8–Q11.
+Given/When/Then detalhados: briefing Nyx da sessão 2026-08-26 (não duplicar aqui). Q8–Q13 fechados (ADR 0004, ADR 0005): stitch = perfil; fixtures = placeholders neste git.
 
 ## Não é “done”
 
@@ -31,4 +31,4 @@ Given/When/Then detalhados: briefing Nyx da sessão 2026-08-26 (não duplicar aq
 
 ## Fixtures
 
-Só sintéticas neste git, depois de Q13. Zero PII real. Smoke no vault real nunca entra no remote.
+Placeholders sintéticos neste git (Q13). Zero PII real. Smoke no vault real nunca entra no remote.

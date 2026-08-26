@@ -1,6 +1,6 @@
 # Spec — People CRM (pack nero-core)
 
-**Status:** ready-for-agent (frontier in [open-questions.md](./open-questions.md))  
+**Status:** ready-for-agent (Q1–Q27 closed; frontier empty; shared understanding 2026-08-26 — implement `$people-crm` in a later session)  
 **Domínio playbook:** `mcp` (consumidor / knowledge workflow — **não** servidor)  
 **Fonte:** zettel `people-crm.md` + [obsidian#2](https://github.com/rodcordeiro/obsidian/issues/2) + grill-with-docs 2026-08-26 ([Supervisor](e074bfa1-36eb-48e2-b407-64e681b7e747) / [Sentinel](41d2143f-e6b7-4e6b-b736-8c790a41c969) / [Nyx](bd4c9656-ce3d-42ac-8fcc-2dbfd4694a5f) / [Alaric](333ee9f4-458f-4113-920d-c581888c5184))  
 **GitHub:** `rodcordeiro/nero-people-crm` · board [Nero Scrum #14](https://github.com/users/rodcordeiro/projects/14)
@@ -24,8 +24,8 @@ Este git é o produto do Pack (skill + template + docs). O vault é o Vault corp
 5. As an operador do vault, I want perfis em Markdown no vault, so that PII não entre no Knowledge Repo.
 6. As an operador do vault, I want nomes de arquivo estáveis (`firstname-lastname.md`), so that links e buscas resolvam.
 7. As an operador do vault, I want criar um stub na primeira menção (nome, papel, uma linha), so that eu não invente um dossiê completo.
-8. As an operador do vault, I want enriquecer para moderate após 3+ menções cruzadas, so that o perfil cresça com evidência.
-9. As an operador do vault, I want perfil full só após reunião direta ou 8+ menções, so that densidade, não entusiasmo, mande no detalhe.
+8. As an operador do vault, I want enriquecer para moderate após 3+ notas-fonte distintas citáveis, so that o perfil cresça com evidência.
+9. As an operador do vault, I want perfil full só após reunião direta citável ou 8+ notas-fonte distintas, so that densidade, não entusiasmo, mande no detalhe.
 10. As an operador do vault, I want a Timeline só append-only, so that o histórico não seja reescrito.
 11. As an operador do vault, I want atualizar Compiled Truth quando evidência nova mudar o retrato, so that o topo reflita o melhor entendimento atual.
 12. As an operador do vault, I want cada claim com `[Source: [[nota]] | data | confidence]`, so that nada pareça fato sem origem.
@@ -53,21 +53,21 @@ Este git é o produto do Pack (skill + template + docs). O vault é o Vault corp
 ## Implementation Decisions
 
 - **Product boundary:** Pack complementar (nero-core ADR 0006). Skill + template + docs neste git; Vault corpus no vault. Core independente. Sem `KnowledgeNodeType` Person, sem tools `nero_*` de pessoa, sem sidecar `people_*` na v0 (ADR 0002 neste repo).
-- **This git is the product (Q1 closed this session):** `SKILL.md` + template em branco + docs. Vault = fichas reais. Spec-only no git seria recuo ao COG.
-- **Document contract:** Compiled Truth no topo (mutável); Timeline abaixo, somente append; Open Threads para incerteza. Prior art: COG `people-profile-template.md`.
-- **Filename:** `firstname-lastname.md` (lowercase, hyphenated). Homônimos / acentos / slugs = frontier (round 2).
-- **Tiers:** stub / moderate / full by mention density; skill proposes Tier, does not invent empty fields. Do not use COG 3/2/1 as primary names in this Pack.
+- **This git is the product (Q1, Q12, Q13, Q17):** `SKILL.md` + blank template + synthetic placeholder fixtures + docs (ADR 0005). Vault = real profiles. A vault template copy is not canonical. Spec-only no git would be a retreat to COG.
+- **Document contract:** Compiled Truth no topo (mutável); Timeline abaixo, somente append (skill recusa rewrite/delete — Q19); Open Threads para incerteza. Prior art: COG `people-profile-template.md`.
+- **Filename (ADR 0006):** ASCII `firstname-lastname.md` (or `firstname.md`). Homonym → operator-chosen short discriminator. No UUID. Nickname in Compiled Truth.
+- **Tiers:** stub / moderate / full by distinct citable source notes (1 / 3+ / citable meeting or 8+), **written on the Profile**. Skill proposes Tier, does not invent empty fields. Do not use COG 3/2/1 as primary names in this Pack.
 - **Citation:** `[Source: [[nota]] | YYYY-MM-DD | confidence: high|medium|low]` on every persisted claim. Citation strings stay in the vault; they are not copied into the Knowledge Repo.
 - **Trigger:** explicit request (`$people-crm` / pedido de atualizar perfil). Transcript alone does not write.
 - **Promotion (ADR 0003):** only process-level insight without identifiers or quasi-IDs; human accepts a deny-clear preview; skill does not `nero_register_*` beside a profile write. Nero `isCompliant` is not people-DLP.
-- **Capture Zone:** optional later inbox for generic insight in the Knowledge Repo. Not the people inbox; profiles never enter it (recommended Q2).
+- **Capture Zone:** optional later inbox for generic insight in the Knowledge Repo. Not the people inbox; profiles never enter it (Q2).
 - **Two stores:** vault = people truth; Knowledge Repo = operational knowledge. Unifying them leaks PII or smuggles CRM into Schema.
 - **MCP classification:** consumer of `$nero` for Promotion. No stdio entrypoint, no `people_*` inventory, no Inspector smoke as validation.
 - **Integrations:** Slack / Linear / GitHub / auto-update from transcripts = later Pack version, not Core.
 - **Issues:** this Pack’s GitHub repo + Nero Scrum board #14. Hub coordination in nero-core. Seed spec also at obsidian#2 until issues are published here.
-- **Vault path and local config:** not committed (recommended Q5). CONTEXT describes the role; path lives in untracked config if needed.
+- **Vault path and local config:** not committed (Q5, Q18). Default folder convention `people/` is untracked. Vault git (Q20) is outside this Pack. Profile language is the operator’s (Q21).
 
-Recommended answers still open: [open-questions.md](./open-questions.md) Q2–Q11.
+Q1–Q27 closed. Frontier empty: [open-questions.md](./open-questions.md). Shared understanding confirmed 2026-08-26; implementation of `$people-crm` is a later session.
 
 ## Testing Decisions
 
@@ -78,7 +78,7 @@ Recommended answers still open: [open-questions.md](./open-questions.md) Q2–Q1
 - Cases: stub on 1st mention; Timeline append without erasing the past; refuse gossip; refuse without source; batch report; Core unchanged; no write without explicit request.
 - Ethical test: every new bullet would be showable to the person. Softening gossip into “professional” wording is still a fail.
 - Prior art: COG people template + README; vault link hygiene.
-- No automated suite required in v0; the stitch is the note. Synthetic fixtures in this git (placeholders only) are allowed after Q1; real profiles never enter this repo.
+- No automated suite required in v0; the stitch is the note. Synthetic placeholder fixtures in this git are allowed (Q13); real or realistic biographies never enter this repo.
 - Promotion: Nyx does not open Nero MCP in v0. Pass = profile did not become a Person node **and** there was an explicit accept utterance on a clean preview.
 
 ## Out of Scope
@@ -90,9 +90,10 @@ Recommended answers still open: [open-questions.md](./open-questions.md) Q2–Q1
 - Core Fase 8 (trust-audit, Capture Zone) as a blocker for v0.
 - Unifying profile files with Capture Zone.
 - Copying nero-code-graph `contracts.md` / stdio `runtime.md` as if this Pack were a server.
+- Content Factory, multi-vault, LGPD/retention beyond refuse-rewrite, Obsidian sync.
 
 ## Further Notes
 
 Costura de teste: o perfil Markdown no vault. O Pack pode nascer antes dos primitivos P0/P1 do Core; só a Promotion ao Knowledge Repo fica melhor com Capture Zone.
 
-Frontier still needs a human round: [open-questions.md](./open-questions.md). Do not implement `$people-crm` until Q2–Q11 are confirmed or explicitly deferred.
+Q1–Q27 closed. Frontier empty: [open-questions.md](./open-questions.md). Shared understanding confirmed 2026-08-26; implementation of `$people-crm` is a later session.

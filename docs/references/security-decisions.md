@@ -33,4 +33,4 @@ Scan Nero não é people-DLP. Accept humano não é waiver da NEVER-list. `data_
 
 ## Git deste Pack
 
-Desenhar o remoto como **público**. Primeiro commit com ficha real, “exemplo realista”, username em path, ou `[[pessoa]]` = incidente. História git não apaga leak.
+Desenhar o remoto como **público** (Q27). Primeiro commit com ficha real, “exemplo realista”, username em path, ou `[[pessoa]]` = incidente. História git não apaga leak.
