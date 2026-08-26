@@ -1,19 +1,21 @@
 # Structure
 
-Checkout factual (2026-08-26):
+Checkout factual:
 
 ```text
-people-crm/                 # clone local
+people-crm/
   AGENTS.md
   CONTEXT.md
+  skill/                    # $people-crm (copy to agent skills path)
+  fixtures/                 # placeholders only
+  scripts/stitch_profile.mjs
+  people-crm.local.json.example
   docs/adr/
   docs/agents/
   docs/references/
   .agents/references/
 ```
 
-Ainda **não** existem: `SKILL.md`, template, `src/`, entrypoint MCP.
+GitHub: `rodcordeiro/nero-people-crm`.
 
-GitHub: `rodcordeiro/nero-people-crm` (remote deste working tree ainda não configurado).
-
-Corpus de pessoas: **fora** deste repo (vault do operador).
+Corpus de pessoas: **fora** deste repo (vault do operador). Path em `people-crm.local.json` (gitignored).

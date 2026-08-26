@@ -1,10 +1,12 @@
 # QA acceptance — People CRM v0
 
-Contrato Nyx. Execução: **não rodada** (repo sem skill). Stitch P0 ainda não ocorreu.
+Contrato Nyx. Stitch de fixtures neste git: `node scripts/stitch_profile.mjs --all`. Smoke no vault real não entra no remote.
 
 ## P0 seam
 
-O arquivo de perfil no vault depois da skill (existência, seções, Citation, Timeline append-only, Tier). Recusa = classe nomeada no chat **e** bytes inalterados (ou arquivo ainda inexistente).
+O arquivo de perfil **no vault** depois da skill (existência, secções, Citation, Timeline append-only, Tier). Recusa = classe nomeada no chat **e** bytes inalterados (ou arquivo ainda inexistente).
+
+Stitch estrutural neste git (não substitui o P0 no vault): `node scripts/stitch_profile.mjs --all`.
 
 Falsas costuras: `SKILL.md` sozinho; “atualizei fulano” no chat; `nero_search_knowledge`; Inspector MCP; README.
 
@@ -18,17 +20,14 @@ Falsas costuras: `SKILL.md` sozinho; “atualizei fulano” no chat; `nero_searc
 | D promote | ficha fica no vault; sem Person no KR; sem register sem aceite |
 | E report + Core | relatório bate com o diff; Core/`skills/nero/` intactos via filesystem |
 
-Given/When/Then detalhados: briefing Nyx da sessão 2026-08-26 (não duplicar aqui). Q8–Q13 fechados (ADR 0004, ADR 0005): stitch = perfil; fixtures = placeholders neste git.
-
 ## Não é “done”
 
-- Skill + template sem uma corrida que deixe Markdown no vault
+- Skill + template sem uma corrida que deixe Markdown no vault do operador
 - Full na primeira menção; Timeline reescrita; claim sem Source
 - Gossip “profissionalizado”; update de memória ou sem pedido
 - Prova = conversa, MCP Nero, ou suite sem I/O da nota
 - Promotion sem aceite, ou PII no grafo
-- Capture Zone / sidecar como desculpa para não nascer no vault
 
 ## Fixtures
 
-Placeholders sintéticos neste git (Q13). Zero PII real. Smoke no vault real nunca entra no remote.
+`fixtures/profiles/firstname-lastname.md` + `[[fixture-meeting]]`. Invalid: `fixtures/invalid/missing-citation.md` (stitch deve falhar). Zero PII real.

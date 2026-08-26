@@ -4,8 +4,8 @@ Pack **nero-core** (domínio playbook `mcp`): People CRM — skill `$people-crm`
 
 | | |
 | --- | --- |
-| **Status** | Bootstrap / spec (skill ainda não implementada) |
-| **Entrypoint** | Skill `$people-crm` (fonte neste git) — sem stdio |
+| **Status** | v0 skill + template + fixtures |
+| **Entrypoint** | `skill/SKILL.md` — install no host; sem stdio |
 | **GitHub** | [`rodcordeiro/nero-people-crm`](https://github.com/rodcordeiro/nero-people-crm) |
 | **Stack alvo** | Skill + template Markdown; Promotion via `$nero` após aceite humano |
 
@@ -14,6 +14,7 @@ Pack **nero-core** (domínio playbook `mcp`): People CRM — skill `$people-crm`
 | Quando | Onde |
 | --- | --- |
 | Identidade e regras rápidas | este `AGENTS.md` |
+| Skill | `skill/SKILL.md` |
 | Estrutura / runtime / contratos / segurança | `.agents/references/` |
 | Roteamento vault vs `$nero` vs Core | `.agents/references/routing.md` |
 | Guideline domínio MCP | `$nero` → `references/guidelines/mcp-guidelines.md` |
@@ -27,13 +28,13 @@ Pack **nero-core** (domínio playbook `mcp`): People CRM — skill `$people-crm`
 1. Pessoas / como colaborar com X → vault + `$people-crm`. Decisões/regras/ops → `$nero`. **Não** unificar ficha com Knowledge Repo.
 2. v0 sem sidecar: não inventar `people_*`, stdio, Inspector, nem tipo Person.
 3. Pack complementar — Core independente (nero-core ADR 0006). Fichas reais nunca entram neste git.
-4. Validação v0: stitch no Markdown do perfil (ver `docs/references/qa-acceptance.md`). Sem `dotnet test` / `npm test` até existir código.
+4. Validação v0: `node scripts/stitch_profile.mjs --all` + Markdown do perfil no vault (`docs/references/qa-acceptance.md`). Sem `dotnet test` / `npm test`.
 
 ## Skills condicionais
 
 | Condicao | Skill |
 | --- | --- |
-| Tarefa sobre pessoas / reuniões / perfis | `$people-crm` (quando a skill existir) + `$nero` |
+| Tarefa sobre pessoas / reuniões / perfis | `$people-crm` + `$nero` |
 | Knowledge / Promotion / health Nero | `$nero` + guideline mcp |
 | Servidor MCP neste checkout | omitir — sem evidência |
 
