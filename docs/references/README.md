@@ -1,12 +1,12 @@
 # Specs (People CRM pack)
 
-Canonical work items: GitHub Issues on [`rodcordeiro/nero-people-crm`](https://github.com/rodcordeiro/nero-people-crm) and the [Nero Scrum board](https://github.com/users/rodcordeiro/projects/14). Hub: `nero-core`.
+Canonical work items: GitHub Issues on [`rodcordeiro/nero-people-crm`](https://github.com/rodcordeiro/nero-people-crm) (parent [#1](https://github.com/rodcordeiro/nero-people-crm/issues/1)) and the [Nero Scrum board](https://github.com/users/rodcordeiro/projects/14). Hub: `nero-core`.
 
-Until this clone has `origin` and published issues, the working spec lives here. Seed issue (vault): [obsidian#2](https://github.com/rodcordeiro/obsidian/issues/2).
+Working spec also lives here. Seed issue (vault): [obsidian#2](https://github.com/rodcordeiro/obsidian/issues/2).
 
 | Doc | Role |
 | --- | --- |
-| [spec-people-crm-pack.md](./spec-people-crm-pack.md) | Product spec v0 |
+| [spec-people-crm-pack.md](./spec-people-crm-pack.md) | Product spec v0 ações + v1 MCP |
 | [open-questions.md](./open-questions.md) | Grill frontier |
 | [grill-analysis-2026-08-26.md](./grill-analysis-2026-08-26.md) | Supervisor + specialists |
 | [architecture-seams.md](./architecture-seams.md) | Skill / template / vault / `$nero` |

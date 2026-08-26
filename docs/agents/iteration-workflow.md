@@ -9,7 +9,7 @@ Preferences for agents working this repo against the **Nero Scrum board** projec
 - Antes de começar: leia também [`nero-core/docs/agents/iteration-workflow.md`](https://github.com/rodcordeiro/nero-core/blob/main/docs/agents/iteration-workflow.md) (hub).
 - Não invente escopo em **current** neste pack enquanto o board tiver tickets `ready-for-agent` acordados em outro repo Nero.
 - Novo trabalho deste pack → issues neste repo + board #14 (**next** por padrão).
-- Grill Q2–Q11 ainda abertas: não implementar `$people-crm` até confirmação ou defer explícito.
+- Grill Q1–Q27 fechadas. Spec: `docs/references/spec-people-crm-pack.md` (v0 ações + v1 MCP). Implementar `$people-crm` (v0) antes de qualquer sidecar.
 
 ## Rules
 
@@ -22,9 +22,15 @@ Preferences for agents working this repo against the **Nero Scrum board** projec
 
 ## Priority order (people-crm pack)
 
-Ainda sem issues neste GitHub (clone local sem `origin` no momento do seed). Spec de trabalho: `docs/references/`. Seed legado: [obsidian#2](https://github.com/rodcordeiro/obsidian/issues/2).
+Parent: [#1 Spec: People CRM v0 skill + v1 Pack MCP](https://github.com/rodcordeiro/nero-people-crm/issues/1).
 
-Quando `/to-tickets` publicar, atualize esta tabela.
+| Order | Issue | Notes |
+| --- | --- | --- |
+| Frontier | [#2](https://github.com/rodcordeiro/nero-people-crm/issues/2) | template + fixtures |
+| then | #3 → #4 / #5 → #6 | v0 skill |
+| then | #7 → #8 / #9 → #11 → #10 | v1 MCP |
+
+Board #14: **next** unless unblocking **current**. Seed legado: [obsidian#2](https://github.com/rodcordeiro/obsidian/issues/2) — fechar com ponte.
 
 ## Tracker pointers
 
