@@ -7,6 +7,9 @@ people-crm/
   AGENTS.md
   CONTEXT.md
   skill/                    # $people-crm (copy to agent skills path)
+    SKILL.md
+    install.md
+    references/             # template, refusals, slug, report, promotion
   fixtures/                 # placeholders only
   scripts/stitch_profile.mjs
   people-crm.local.json.example

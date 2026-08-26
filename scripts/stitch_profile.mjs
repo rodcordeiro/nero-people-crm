@@ -63,8 +63,8 @@ function sectionBodies(text) {
 
 function runAll() {
   const problems = [];
-  const template = path.join(repoRoot, "skill", "template.md");
-  if (!fs.existsSync(template)) problems.push("missing skill/template.md");
+  const template = path.join(repoRoot, "skill", "references", "template.md");
+  if (!fs.existsSync(template)) problems.push("missing skill/references/template.md");
   else problems.push(...errorsFor(template, { isTemplate: true }));
 
   const profilesDir = path.join(repoRoot, "fixtures", "profiles");

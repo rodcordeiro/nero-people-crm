@@ -14,7 +14,7 @@ Pack **nero-core** (domínio playbook `mcp`): People CRM — skill `$people-crm`
 | Quando | Onde |
 | --- | --- |
 | Identidade e regras rápidas | este `AGENTS.md` |
-| Skill | `skill/SKILL.md` |
+| Editar `$people-crm` | `skill/SKILL.md` |
 | Estrutura / runtime / contratos / segurança | `.agents/references/` |
 | Roteamento vault vs `$nero` vs Core | `.agents/references/routing.md` |
 | Guideline domínio MCP | `$nero` → `references/guidelines/mcp-guidelines.md` |
@@ -34,8 +34,9 @@ Pack **nero-core** (domínio playbook `mcp`): People CRM — skill `$people-crm`
 
 | Condicao | Skill |
 | --- | --- |
-| Tarefa sobre pessoas / reuniões / perfis | `$people-crm` + `$nero` |
-| Knowledge / Promotion / health Nero | `$nero` + guideline mcp |
+| Profiles, reuniões, 1:1, update de ficha | `$people-crm` |
+| Promotion de insight de processo (deny-clear) | `$people-crm` → `$nero` |
+| Knowledge / health Nero | `$nero` + guideline mcp |
 | Servidor MCP neste checkout | omitir — sem evidência |
 
 ## Agent skills

@@ -1,62 +1,40 @@
 ---
 name: people-crm
-description: Maintains progressive people Profiles in the operator vault (Compiled Truth, Timeline, Open Threads, Tier). Use when the operator talks about people, meetings, 1:1s, collaboration style, or asks to update a profile. Writes only on explicit request with a citable source. Never a Nero Person type or people_* MCP.
+description: Profiles in the operator vault (Compiled Truth, Timeline, Open Threads, Tier). Load when the operator names a person, a meeting, or a 1:1; asks to update a Profile; or asks to promote a process insight.
 ---
 
 # People CRM
 
-Pack skill. Vault corpus is operational truth for people. Knowledge Repo gets process insight only after deny-clear accept.
+## 1. Branch
 
-Install: copy or symlink this `skill/` directory to the agent skills path as `people-crm` (for example `~/.agents/skills/people-crm` or `~/.cursor/skills/people-crm`). Never `skills/nero/`.
+Pick one. Done when the branch is named in the turn.
 
-## Gate
+- **brief** — how to work with X, no write asked → read the Profile if it exists; stop
+- **write** — explicit create/update → §2
+- **promote** — process insight to the Knowledge Repo → [promotion](references/promotion.md)
 
-Antes de qualquer write, nesta ordem. A primeira falha é a recusa. Completion: uma classe nomeada no chat **e** bytes do Profile inalterados (ou ficheiro ainda inexistente).
+## 2. Gate
 
-1. Pedido explícito de atualizar/criar perfil (`$people-crm`, “atualiza o perfil”, “cria stub”). Transcript sozinho não chega → `no-explicit-request`
-2. Fonte citável no turno ou no vault (`[[nota]]`) → senão `no-citable-source`. “Tive reunião com X” sem `[[nota]]` não desbloqueia full e não persiste claim
-3. Claim mostrável à própria pessoa, sem gossip/juízo/motivação → senão `gossip-or-judgment`
-4. Sem saúde/família/dinheiro/legal/segredo de 1:1 → senão `intimate-pii` (avisar; não copiar)
+On **write**, apply every class in [refusals](references/refusals.md). Done when: `Recusa people-crm: <classe>. Profile inalterado.` **and** Profile bytes unchanged (or file still absent) — or every class passed.
 
-Classes e texto de recusa: [refusals.md](refusals.md).
+## 3. Corpus
 
-## Corpus
+Find `people-crm.local.json` (workspace root, then skill dir, then this pack). Fields: `corpusRoot`, `corpusRel` (default `people`). Missing file → ask for `corpusRoot`, write the json locally ([install](install.md)), stop the write.
 
-Ler `people-crm.local.json` (gitignored; ver `people-crm.local.json.example` neste pack). Procurar nesta ordem: raiz do workspace atual; pasta da skill instalada; raiz deste git se o workspace for o pack. Campos: `corpusRoot` (path local do vault), `corpusRel` (default `people`). Não gravar o path em CONTEXT, spec, KR, nem neste git.
+Done when: `corpusRoot` and `corpusRel` are known. Write waits until the local json exists.
 
-Profiles: `{corpusRoot}/{corpusRel}/{slug}.md`. Template canónico: [template.md](template.md) neste pack. Cópia no vault não é produto.
+## 4. Slug
 
-Se o config não existir: perguntar o `corpusRoot`, ajudar a gravar o json **local**, recusar write até existir. Não inventar um path de máquina.
+[slug](references/slug.md). Done when: ASCII slug chosen and `{corpusRoot}/{corpusRel}/{slug}.md` is the target, or `homonym-needs-discriminator` with no write.
 
-## Slug
+## 5. Stub or enrich
 
-Regras: [slug.md](slug.md). ASCII `firstname-lastname.md` ou `firstname.md`. Colisão de homónimo → perguntar discriminador curto. Sem UUID.
+**Stub** (file absent): one Compiled Truth line, one Timeline bullet, each with Citation, **Tier:** `stub`. Shape = [template](references/template.md).
 
-## Stub
+**Enrich** (file exists): append Timeline (prior bytes identical); mutate Compiled Truth only with cited claims; Open Threads for uncertainty; set **Tier** from distinct citable `[[note]]`s on the file — `stub` 1, `moderate` 3+, `full` a meeting note or 8+. A spoken meeting without `[[note]]` stays off the file.
 
-Só se o ficheiro ainda não existe. Uma linha de Compiled Truth, um bullet de Timeline, Citation, **Tier:** `stub`. Sem dossiê.
+Done when: `node scripts/stitch_profile.mjs <path>` prints `PASS`. Enrich also: Timeline prefix byte-identical to the pre-write file.
 
-Completion: o ficheiro existe com as secções do template e passa `node scripts/stitch_profile.mjs <path>`.
+## 6. Report
 
-## Enrich
-
-Pedido explícito + Profile existente.
-
-- Timeline: **append only**. Texto antigo byte-a-byte. Rewrite/delete → `timeline-rewrite`
-- Compiled Truth: mutar o topo só com claims citados
-- Open Threads: incerteza visível; não promover a fato
-- **Tier** visível no Profile: `stub` (1 nota-fonte distinta citável) → `moderate` (3+) → `full` (nota de meeting citável **ou** 8+). Contar notas-fonte distintas com wikilink, não hits do nome na mesma nota. Frase “tive reunião” sem `[[nota]]` não conta para full
-
-Completion: Timeline antiga intacta; bullets novos com Citation; Tier coerente com as fontes no próprio ficheiro.
-
-## Relatório
-
-No **mesmo** turno que os writes, formato em [report.md](report.md). Counts = diff do Profile. Open Threads à parte. Recusas ≠ observações. Sem arquivo de lote no vault.
-
-## Promotion
-
-Turno **separado** do write de Profile. Preview deny-clear → utterance explícita que nomeia o preview → `$nero`. Detalhe: [promotion.md](promotion.md).
-
-## Core
-
-Não criar `people_*`, tipo Person, nem copiar CRM para `skills/nero/`. Prova de Core intacto = git/filesystem, nunca `nero_admin_*`.
+Same turn as the write. Shape and counts: [report](references/report.md). Done when: numbers match the Profile diff.
